@@ -196,6 +196,19 @@ export class PlayerController {
         this.sendPlayTrack(this._currentIndex, true);
     }
 
+    shuffle(): void {
+        if (!this.hasLibrary) {
+            return;
+        }
+        for( let i = this._tracks.length - 1; i > 0; i-- )
+        {
+            const j = Math.floor( Math.random() * ( i + 1 ) );
+            [ this._tracks[i], this._tracks[j] ] = [ this._tracks[j], this._tracks[i] ];
+        }
+        this._currentIndex = 0;
+        this.sendPlayTrack(this._currentIndex, true);
+    }
+
     sendPlayTrack(index: number, autoplay: boolean): void {
         const track = this._tracks[index];
         const view = this._view;
@@ -246,6 +259,9 @@ export class PlayerController {
                 break;
             case 'next':
                 this.next();
+                break;
+            case 'shuffle':
+                this.shuffle();
                 break;
             case 'gesturePlay':
                 this._userGestureAllowed = true;

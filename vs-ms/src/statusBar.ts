@@ -7,6 +7,7 @@ export class StatusBarController {
     private readonly _playItem: vscode.StatusBarItem;
     private readonly _stopItem: vscode.StatusBarItem;
     private readonly _nextItem: vscode.StatusBarItem;
+    private readonly _shuffleItem: vscode.StatusBarItem;
 
     constructor(
         private readonly _player: PlayerController,
@@ -32,6 +33,10 @@ export class StatusBarController {
             vscode.StatusBarAlignment.Left,
             96
         );
+        this._shuffleItem = vscode.window.createStatusBarItem(
+            vscode.StatusBarAlignment.Left,
+            95
+        );
 
         this._prevItem.text = '$(chevron-left)';
         this._prevItem.tooltip = 'Previous track';
@@ -49,13 +54,18 @@ export class StatusBarController {
         this._nextItem.tooltip = 'Next track';
         this._nextItem.command = 'vs-ms.next';
 
+        this._shuffleItem.text = '$(remote)';
+        this._shuffleItem.tooltip = 'Shuffle';
+        this._shuffleItem.command = 'vs-ms.shuffle';
+
         // add UI items
         context.subscriptions.push(
             this._trackItem,
             this._prevItem,
             this._playItem,
             this._stopItem,
-            this._nextItem
+            this._nextItem,
+            this._shuffleItem
         );
 
         // register commands with guards so clicking before loading a library doesn't throw
@@ -108,6 +118,17 @@ export class StatusBarController {
                     void vscode.window.showErrorMessage('VS-Music: Could not stop playback');
                 }
             }),
+            vscode.commands.registerCommand('vs-ms.shuffle', () => {
+                try {
+                    if (!this._player.hasLibrary) {
+                        return;
+                    }
+                    this._player.shuffle();
+                } catch (err) {
+                    console.error('Error running shuffle command', err);
+                    void vscode.window.showErrorMessage('VS-Music: Could not shuffle list');
+                }
+            }),
             // keep the state change listener last
             this._player.onStateChanged(() => this._refresh())
         );
@@ -137,11 +158,13 @@ export class StatusBarController {
             this._playItem.show();
             this._stopItem.show();
             this._nextItem.show();
+            this._shuffleItem.show();
         } else {
             this._prevItem.hide();
             this._playItem.hide();
             this._stopItem.hide();
             this._nextItem.hide();
+            this._shuffleItem.hide();
         }
     }
 
@@ -151,5 +174,6 @@ export class StatusBarController {
         this._playItem.hide();
         this._stopItem.hide();
         this._nextItem.hide();
+        this._shuffleItem.hide();
     }
 }
