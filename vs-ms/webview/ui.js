@@ -10,6 +10,7 @@ const changeFolderBtn = document.getElementById('changeFolderBtn');
 const playBtn = document.getElementById('playBtn');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
+const shuffleBtn = document.getElementById('shuffleBtn');
 const seekBar = document.getElementById('seekBar');
 const volumeBar = document.getElementById('volumeBar');
 const audio = document.getElementById('audio');
@@ -17,6 +18,7 @@ const audio = document.getElementById('audio');
 // Debug: log if buttons exist
 if (!prevBtn) { console.error('prevBtn not found'); }
 if (!nextBtn) { console.error('nextBtn not found'); }
+if (!shuffleBtn) { console.error('shuffleBtn not found'); }
 if (!playBtn) { console.error('playBtn not found'); }
 if (!changeFolderBtn) { console.error('changeFolderBtn not found'); }
 if (!scanBtn) { console.error('scanBtn not found'); }
@@ -250,6 +252,14 @@ nextBtn.addEventListener('click', () => {
     if (tracks && tracks.length) {
         logPlayEvent(false); // log skip before changing track
         vscode.postMessage({ command: 'next' });
+    }
+});
+
+shuffleBtn.addEventListener('click', () => {
+    console.log('Shuffle clicked, tracks:', tracks?.length || 0, 'currentIndex:', currentIndex);
+    if (tracks && tracks.length) {
+        logPlayEvent(false); // log skip before changing track
+        vscode.postMessage({ command: 'shuffle' });
     }
 });
 

@@ -20,6 +20,7 @@
     "onView:vsmusic.playerView",
     "onCommand:vs-ms.prev",
     "onCommand:vs-ms.next",
+    "onCommand:vs-ms.shuffle",
     "onCommand:vs-ms.playPause",
     "onCommand:vs-ms.stop"
   ],
@@ -45,6 +46,11 @@
         "command": "vs-ms.next",
         "title": "VS-Music: Next Track",
         "icon": "$(chevron-right)"
+      },
+      {
+        "command": "vs-ms.shuffle",
+        "title": "VS-Music: Shuffle",
+        "icon": "$(remote)"
       }
     ],
     "views": {
